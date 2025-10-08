@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>CRM Sidebar Component</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar styles for better cross-browser support */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: #374151; /* gray-700 */
+            border-radius: 3px;
+        }
+        
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #6b7280; /* gray-500 */
+            border-radius: 3px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; /* gray-400 */
+        }
+        
+        /* For Firefox */
+        .sidebar-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #6b7280 #374151;
+        }
+        
+        /* Ensure smooth scrolling */
+        .sidebar-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Mobile Overlay -->
+        <div id="mobileOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+        
+        <!-- Sidebar -->
+        <div id="sidebar" class="bg-gray-900 text-white w-64 min-h-screen h-full flex flex-col transition-all duration-300 ease-in-out fixed lg:relative z-50 lg:z-auto -translate-x-full lg:translate-x-0" data-collapsed="false">
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-800 flex items-center justify-center">
+                <!-- Full Logo -->
+                <div class="sidebar-text">
+                    <h1 class="text-2xl font-bold text-blue-400">CRM Pro</h1>
+                    <p class="text-gray-400 text-sm mt-1">Admin Dashboard</p>
+                </div>
+                
+                <!-- Minimized Logo -->
+                <div class="sidebar-icon hidden">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto sidebar-scroll">
+                <!-- Dashboard -->
+                <a href="dashboard.html" class="flex items-center px-4 py-3 text-blue-400 bg-blue-900/30 rounded-lg group nav-item">
+                    <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z"></path>
+                    </svg>
+                    <span class="font-medium sidebar-text">Dashboard</span>
+                </a>
+
+                <!-- Customers -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg group transition-colors nav-item">
+                    <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span class="sidebar-text">Customers</span>
+                    <!-- <span class="ml-auto bg-blue-600 text-xs px-2 py-1 rounded-full sidebar-text">247</span> -->
+                </a>
+
+                <!-- Sales -->
+                <div class="relative">
+                    <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg group transition-colors nav-item" onclick="toggleSubmenu('sales-submenu')">
+                        <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        <span class="sidebar-text">Sales</span>
+                        <svg class="w-4 h-4 ml-auto transform transition-transform sidebar-text" id="sales-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    <div id="sales-submenu" class="hidden ml-8 mt-2 space-y-1 sidebar-text">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded">Pipeline</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded">Deals</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded">Quotes</a>
+                    </div>
+                </div>
+
+                <!-- Marketing -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg group transition-colors nav-item">
+                    <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                    </svg>
+                    <span class="sidebar-text">Marketing</span>
+                </a>
+
+                <!-- Reports -->
+                <div class="relative">
+                    <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg group transition-colors nav-item" onclick="toggleSubmenu('reports-submenu')">
+                        <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        <span class="sidebar-text">Reports</span>
+                        <svg class="w-4 h-4 ml-auto transform transition-transform sidebar-text" id="reports-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    <div id="reports-submenu" class="hidden ml-8 mt-2 space-y-1 sidebar-text">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded">Analytics</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded">Performance</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded">Export Data</a>
+                    </div>
+                </div>
+
+                <!-- Tasks -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg group transition-colors nav-item">
+                    <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                    <span class="sidebar-text">Tasks</span>
+                    <!-- <span class="ml-auto bg-red-600 text-xs px-2 py-1 rounded-full sidebar-text">12</span> -->
+                </a>
+
+                <!-- Calendar -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg group transition-colors nav-item">
+                    <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="sidebar-text">Calendar</span>
+                </a>
+
+                <!-- Settings -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg group transition-colors nav-item">
+                    <svg class="w-5 h-5 mr-3 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span class="sidebar-text">Settings</span>
+                </a>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                        <span class="text-white font-medium">JD</span>
+                    </div>
+                    <div class="flex-1 sidebar-text">
+                        <p class="text-white font-medium text-sm">John Doe</p>
+                        <p class="text-gray-400 text-xs">Administrator</p>
+                    </div>
+                    <button class="text-gray-400 hover:text-white sidebar-text" onclick="showLogoutMenu()">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col lg:ml-0">
+            <!-- Top Bar with Sidebar Toggle -->
+            <div class="bg-white shadow-sm border-b px-4 lg:px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <button id="sidebarToggle" class="text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-lg p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    <h1 class="ml-4 text-xl font-semibold text-gray-900">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </button>
+                    
+                    <div class="relative">
+                        <button id="profileDropdown" class="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234F46E5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E" alt="Profile" class="w-8 h-8 rounded-full">
+                            <span class="hidden md:block">Admin User</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </button>
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Change Password</a>
+                            <hr class="my-1">
+                            <a href="#" onclick="showLogin()" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- Main Content -->
+            <div class="flex-1 p-4 lg:p-8">
+            <div class="max-w-4xl">
+                <h1 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-6">CRM Sidebar Component</h1>
+                <div class="bg-white p-4 lg:p-8 rounded-xl shadow-sm border">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4">Sidebar Features</h2>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                            Professional navigation with icons and labels
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                            Expandable submenus for Sales and Reports sections
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                            Notification badges for Customers and Tasks
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                            User profile section at the bottom
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                            Hover effects and active states
+                        </li>
+                    </ul>
+                    <p class="mt-6 text-gray-600">
+                        Click on any navigation item to see the interactive functionality. The Sales and Reports sections have expandable submenus.
+                    </p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if we're on mobile
+        function isMobile() {
+            return window.innerWidth < 1024; // lg breakpoint
+        }
+
+        // Sidebar toggle functionality
+        document.getElementById('sidebarToggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            const isCollapsed = sidebar.getAttribute('data-collapsed') === 'true';
+            
+            if (isMobile()) {
+                // Mobile behavior - slide in/out
+                if (sidebar.classList.contains('-translate-x-full')) {
+                    // Show sidebar
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                    overlay.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    // Hide sidebar
+                    sidebar.classList.add('-translate-x-full');
+                    sidebar.classList.remove('translate-x-0');
+                    overlay.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+            } else {
+                // Desktop behavior - collapse/expand
+                if (isCollapsed) {
+                    // Expand sidebar
+                    sidebar.classList.remove('w-16');
+                    sidebar.classList.add('w-64');
+                    sidebar.setAttribute('data-collapsed', 'false');
+                    
+                    // Show text elements
+                    document.querySelectorAll('.sidebar-text').forEach(el => {
+                        el.classList.remove('hidden');
+                    });
+                    
+                    // Hide icon-only elements
+                    document.querySelectorAll('.sidebar-icon').forEach(el => {
+                        el.classList.add('hidden');
+                    });
+                    
+                    // Reset nav items to normal layout
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('justify-center');
+                        item.classList.add('justify-start');
+                    });
+                    
+                    // Reset nav icons margin
+                    document.querySelectorAll('.nav-icon').forEach(icon => {
+                        icon.classList.remove('mr-0');
+                        icon.classList.add('mr-3');
+                    });
+                } else {
+                    // Collapse sidebar
+                    sidebar.classList.remove('w-64');
+                    sidebar.classList.add('w-16');
+                    sidebar.setAttribute('data-collapsed', 'true');
+                    
+                    // Hide text elements
+                    document.querySelectorAll('.sidebar-text').forEach(el => {
+                        el.classList.add('hidden');
+                    });
+                    
+                    // Show icon-only elements
+                    document.querySelectorAll('.sidebar-icon').forEach(el => {
+                        el.classList.remove('hidden');
+                    });
+                    
+                    // Center nav items for icon-only mode
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('justify-start');
+                        item.classList.add('justify-center');
+                    });
+                    
+                    // Remove margin from nav icons in collapsed mode
+                    document.querySelectorAll('.nav-icon').forEach(icon => {
+                        icon.classList.remove('mr-3');
+                        icon.classList.add('mr-0');
+                    });
+                    
+                    // Close any open submenus
+                    document.querySelectorAll('[id$="-submenu"]').forEach(submenu => {
+                        submenu.classList.add('hidden');
+                    });
+                    
+                    // Reset arrows
+                    document.querySelectorAll('[id$="-arrow"]').forEach(arrow => {
+                        arrow.style.transform = 'rotate(0deg)';
+                    });
+                }
+            }
+        });
+
+        // Close sidebar when clicking overlay (mobile)
+        document.getElementById('mobileOverlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            sidebar.classList.add('-translate-x-full');
+            sidebar.classList.remove('translate-x-0');
+            overlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            if (!isMobile()) {
+                // Reset mobile states when switching to desktop
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+                sidebar.classList.remove('-translate-x-full', 'translate-x-0');
+            } else {
+                // Reset desktop collapsed state when switching to mobile
+                sidebar.classList.remove('w-16');
+                sidebar.classList.add('w-64');
+                sidebar.setAttribute('data-collapsed', 'false');
+                
+                // Show all text elements on mobile
+                document.querySelectorAll('.sidebar-text').forEach(el => {
+                    el.classList.remove('hidden');
+                });
+                
+                // Hide icon-only elements on mobile
+                document.querySelectorAll('.sidebar-icon').forEach(el => {
+                    el.classList.add('hidden');
+                });
+                
+                // Reset nav items layout
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('justify-center');
+                    item.classList.add('justify-start');
+                });
+                
+                // Reset nav icons margin
+                document.querySelectorAll('.nav-icon').forEach(icon => {
+                    icon.classList.remove('mr-0');
+                    icon.classList.add('mr-3');
+                });
+                
+                // Ensure sidebar is hidden initially on mobile
+                if (!sidebar.classList.contains('translate-x-0')) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            }
+        });
+
+        // Toggle submenu functionality
+        function toggleSubmenu(submenuId) {
+            const sidebar = document.getElementById('sidebar');
+            const isCollapsed = sidebar.getAttribute('data-collapsed') === 'true';
+            
+            // Don't allow submenu toggle when sidebar is collapsed
+            if (isCollapsed) {
+                return;
+            }
+            
+            const submenu = document.getElementById(submenuId);
+            const arrow = document.getElementById(submenuId.replace('-submenu', '-arrow'));
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                arrow.style.transform = 'rotate(90deg)';
+            } else {
+                submenu.classList.add('hidden');
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Navigation click handlers
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Don't prevent default for submenu toggles
+                if (!this.onclick) {
+                    e.preventDefault();
+                    
+                    // Remove active state from all links
+                    document.querySelectorAll('nav a').forEach(l => {
+                        l.classList.remove('text-blue-400', 'bg-blue-900/30');
+                        l.classList.add('text-gray-300');
+                    });
+                    
+                    // Add active state to clicked link
+                    this.classList.remove('text-gray-300');
+                    this.classList.add('text-blue-400', 'bg-blue-900/30');
+                    
+                    const linkText = this.querySelector('span').textContent;
+                    alert(`${linkText} section would load here!`);
+                }
+            });
+        });
+
+        // Submenu item click handlers
+        document.querySelectorAll('[id$="-submenu"] a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert(`${this.textContent} page would load here!`);
+            });
+        });
+
+        // Logout menu functionality
+        function showLogoutMenu() {
+            const options = ['Profile Settings', 'Account Preferences', 'Sign Out'];
+            const choice = prompt('Select an option:\n1. Profile Settings\n2. Account Preferences\n3. Sign Out\n\nEnter 1, 2, or 3:');
+            
+            switch(choice) {
+                case '1':
+                    alert('Profile Settings would open here!');
+                    break;
+                case '2':
+                    alert('Account Preferences would open here!');
+                    break;
+                case '3':
+                    alert('Sign out functionality would execute here!');
+                    break;
+                default:
+                    if (choice !== null) {
+                        alert('Please enter 1, 2, or 3');
+                    }
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98444920c6473fa2',t:'MTc1ODczNzkyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans - LoanPro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .loan-card { transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; }
+        .loan-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .progress-bar { transition: width 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-600 hover:text-gray-900 mr-4">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-coins text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-800">LoanPro</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="relative text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </button>
+                    
+                    <div class="relative">
+                        <button id="profileDropdown" class="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234F46E5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E" alt="Profile" class="w-8 h-8 rounded-full">
+                            <span class="hidden md:block">Admin User</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </button>
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Change Password</a>
+                            <hr class="my-1">
+                            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed left-0 top-16 h-full w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 sidebar-transition z-40">
+        <div class="p-4">
+            <ul class="space-y-2">
+                <li>
+                    <a href="dashboard.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="loans.html" class="flex items-center space-x-3 text-blue-600 bg-blue-50 p-3 rounded-lg transition-colors">
+                        <i class="fas fa-hand-holding-usd w-5"></i>
+                        <span>Loans</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-credit-card w-5"></i>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="employees.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-user-tie w-5"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 pt-16">
+        <div class="p-6">
+            <!-- Header Section -->
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Loan Management</h1>
+                    <p class="text-gray-600">Manage loan applications, approvals, and disbursements</p>
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="showLoanCalculator()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        <i class="fas fa-calculator mr-2"></i>Calculator
+                    </button>
+                    <button onclick="showAddLoan()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>New Loan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loan Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-hand-holding-usd text-blue-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Total Loans</p>
+                            <p class="text-2xl font-bold text-gray-900">₹2.4 Cr</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Active Loans</p>
+                            <p class="text-2xl font-bold text-gray-900">156</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-yellow-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Pending</p>
+                            <p class="text-2xl font-bold text-gray-900">23</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-red-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Overdue</p>
+                            <p class="text-2xl font-bold text-gray-900">8</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                    <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4">
+                        <div class="relative">
+                            <input type="text" id="searchLoans" placeholder="Search loans..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full md:w-64 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                        <select id="typeFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">All Types</option>
+                            <option value="personal">Personal Loan</option>
+                            <option value="home">Home Loan</option>
+                            <option value="vehicle">Vehicle Loan</option>
+                            <option value="business">Business Loan</option>
+                        </select>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="toggleView('grid')" id="gridViewBtn" class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button onclick="toggleView('list')" id="listViewBtn" class="px-3 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button onclick="exportLoans()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loan Grid View -->
+            <div id="gridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Loan Card 1 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 loan-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Personal Loan</h3>
+                            <p class="text-sm text-gray-500">LOAN001</p>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Active</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Customer:</span>
+                            <span class="font-medium">Amit Kumar</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Amount:</span>
+                            <span class="font-medium text-blue-600">₹5,00,000</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Interest Rate:</span>
+                            <span class="font-medium">12.5%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Term:</span>
+                            <span class="font-medium">36 months</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">EMI:</span>
+                            <span class="font-medium">₹16,847</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-medium">65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewLoan('LOAN001')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="editLoan('LOAN001')" class="px-3 py-2 bg-gray-200 text-gray-700 text-sm rounded-lg hover:bg-gray-300 transition-colors">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loan Card 2 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 loan-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Home Loan</h3>
+                            <p class="text-sm text-gray-500">LOAN002</p>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">Pending</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Customer:</span>
+                            <span class="font-medium">Sunita Mehta</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Amount:</span>
+                            <span class="font-medium text-blue-600">₹25,00,000</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Interest Rate:</span>
+                            <span class="font-medium">8.5%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Term:</span>
+                            <span class="font-medium">240 months</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">EMI:</span>
+                            <span class="font-medium">₹23,847</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-medium">15%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-yellow-500 h-2 rounded-full progress-bar" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewLoan('LOAN002')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="approveLoan('LOAN002')" class="px-3 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loan Card 3 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 loan-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Vehicle Loan</h3>
+                            <p class="text-sm text-gray-500">LOAN003</p>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Active</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Customer:</span>
+                            <span class="font-medium">Raj Patel</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Amount:</span>
+                            <span class="font-medium text-blue-600">₹8,50,000</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Interest Rate:</span>
+                            <span class="font-medium">10.5%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Term:</span>
+                            <span class="font-medium">60 months</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">EMI:</span>
+                            <span class="font-medium">₹18,247</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-medium">40%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 40%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewLoan('LOAN003')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="editLoan('LOAN003')" class="px-3 py-2 bg-gray-200 text-gray-700 text-sm rounded-lg hover:bg-gray-300 transition-colors">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loan Card 4 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 loan-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Business Loan</h3>
+                            <p class="text-sm text-gray-500">LOAN004</p>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">Overdue</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Customer:</span>
+                            <span class="font-medium">Priya Kapoor</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Amount:</span>
+                            <span class="font-medium text-blue-600">₹15,00,000</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Interest Rate:</span>
+                            <span class="font-medium">14.5%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Term:</span>
+                            <span class="font-medium">48 months</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">EMI:</span>
+                            <span class="font-medium">₹41,247</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-medium">80%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-red-500 h-2 rounded-full progress-bar" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewLoan('LOAN004')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="sendReminder('LOAN004')" class="px-3 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loan Card 5 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 loan-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Personal Loan</h3>
+                            <p class="text-sm text-gray-500">LOAN005</p>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-full">Closed</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Customer:</span>
+                            <span class="font-medium">Vikram Singh</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Amount:</span>
+                            <span class="font-medium text-blue-600">₹3,00,000</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Interest Rate:</span>
+                            <span class="font-medium">11.5%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Term:</span>
+                            <span class="font-medium">24 months</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">EMI:</span>
+                            <span class="font-medium">₹14,247</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-medium">100%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full progress-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewLoan('LOAN005')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="generateCertificate('LOAN005')" class="px-3 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-certificate"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loan Card 6 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 loan-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Home Loan</h3>
+                            <p class="text-sm text-gray-500">LOAN006</p>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">Approved</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Customer:</span>
+                            <span class="font-medium">Anita Sharma</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Amount:</span>
+                            <span class="font-medium text-blue-600">₹35,00,000</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Interest Rate:</span>
+                            <span class="font-medium">8.25%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Term:</span>
+                            <span class="font-medium">300 months</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">EMI:</span>
+                            <span class="font-medium">₹26,847</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-medium">5%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full progress-bar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewLoan('LOAN006')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="disburseLoan('LOAN006')" class="px-3 py-2 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-money-check-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loan List View (Hidden by default) -->
+            <div id="listView" class="hidden bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Loan ID</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Customer</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Type</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Amount</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Interest</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">EMI</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Status</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-4 px-6 font-medium">LOAN001</td>
+                                <td class="py-4 px-6">Amit Kumar</td>
+                                <td class="py-4 px-6">Personal Loan</td>
+                                <td class="py-4 px-6 font-medium text-blue-600">₹5,00,000</td>
+                                <td class="py-4 px-6">12.5%</td>
+                                <td class="py-4 px-6">₹16,847</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Active</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex space-x-2">
+                                        <button onclick="viewLoan('LOAN001')" class="text-blue-600 hover:text-blue-700" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button onclick="editLoan('LOAN001')" class="text-green-600 hover:text-green-700" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button onclick="deleteLoan('LOAN001')" class="text-red-600 hover:text-red-700" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More rows would be here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center mt-6">
+                <div class="text-sm text-gray-600">
+                    Showing 1 to 6 of 156 loans
+                </div>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="px-3 py-2 bg-blue-600 text-white rounded-lg">1</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">2</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">3</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Loan Modal -->
+    <div id="addLoanModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">Create New Loan</h3>
+                    <button onclick="hideAddLoan()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <form class="p-6" onsubmit="handleAddLoan(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Customer *</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            <option value="">Select Customer</option>
+                            <option value="CUST001">Amit Kumar (CUST001)</option>
+                            <option value="CUST002">Sunita Mehta (CUST002)</option>
+                            <option value="CUST003">Raj Patel (CUST003)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Loan Type *</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            <option value="">Select Loan Type</option>
+                            <option value="personal">Personal Loan</option>
+                            <option value="home">Home Loan</option>
+                            <option value="vehicle">Vehicle Loan</option>
+                            <option value="business">Business Loan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Loan Amount *</label>
+                        <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="500000" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Interest Rate (%) *</label>
+                        <input type="number" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="12.5" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Loan Term (Months) *</label>
+                        <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="36" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Processing Fee</label>
+                        <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="5000">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Application Date *</label>
+                        <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Disbursement Date</label>
+                        <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Purpose of Loan</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Describe the purpose of the loan"></textarea>
+                </div>
+
+                <div class="mt-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Collateral Details</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Details of collateral (if any)"></textarea>
+                </div>
+                
+                <div class="flex justify-end space-x-4 mt-8">
+                    <button type="button" onclick="hideAddLoan()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        Create Loan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loan Calculator Modal -->
+    <div id="loanCalculatorModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full mx-4">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">Loan Calculator</h3>
+                    <button onclick="hideLoanCalculator()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Loan Amount (₹)</label>
+                        <input type="number" id="calcAmount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="500000" oninput="calculateEMI()">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Interest Rate (%)</label>
+                        <input type="number" step="0.01" id="calcRate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="12.5" oninput="calculateEMI()">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Loan Term (Months)</label>
+                        <input type="number" id="calcTerm" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="36" oninput="calculateEMI()">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Processing Fee (₹)</label>
+                        <input type="number" id="calcFee" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="5000" oninput="calculateEMI()">
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-gray-50 rounded-lg">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Calculation Results</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Monthly EMI</p>
+                            <p class="text-2xl font-bold text-blue-600" id="emiResult">₹0</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Total Interest</p>
+                            <p class="text-xl font-semibold text-red-600" id="interestResult">₹0</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Total Amount</p>
+                            <p class="text-xl font-semibold text-gray-800" id="totalResult">₹0</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Processing Fee</p>
+                            <p class="text-xl font-semibold text-orange-600" id="feeResult">₹0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4 mt-6">
+                    <button onclick="resetCalculator()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Reset
+                    </button>
+                    <button onclick="hideLoanCalculator()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loan Details Modal -->
+    <div id="loanDetailsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">Loan Details</h3>
+                    <button onclick="hideLoanDetails()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Personal Loan - LOAN001</h2>
+                        <p class="text-gray-600">Customer: Amit Kumar (CUST001)</p>
+                    </div>
+                    <span class="px-3 py-1 text-sm font-medium bg-green-100 text-green-800 rounded-full">Active</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-4">Loan Information</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Principal Amount:</span>
+                                <span class="font-medium">₹5,00,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Interest Rate:</span>
+                                <span class="font-medium">12.5%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Loan Term:</span>
+                                <span class="font-medium">36 months</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Monthly EMI:</span>
+                                <span class="font-medium text-blue-600">₹16,847</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-green-800 mb-4">Payment Status</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Paid Amount:</span>
+                                <span class="font-medium text-green-600">₹3,25,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Outstanding:</span>
+                                <span class="font-medium text-red-600">₹1,75,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">EMIs Paid:</span>
+                                <span class="font-medium">23/36</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Next Due Date:</span>
+                                <span class="font-medium">15 Dec 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-yellow-800 mb-4">Dates</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Application:</span>
+                                <span class="font-medium">15 Jan 2022</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Approval:</span>
+                                <span class="font-medium">20 Jan 2022</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Disbursement:</span>
+                                <span class="font-medium">25 Jan 2022</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Maturity:</span>
+                                <span class="font-medium">25 Jan 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Payment Progress</h3>
+                    <div class="flex justify-between text-sm mb-2">
+                        <span class="text-gray-600">Progress: 23 of 36 EMIs paid</span>
+                        <span class="font-medium">64%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-green-500 h-3 rounded-full progress-bar" style="width: 64%"></div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Payment History</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <div class="font-medium">EMI #23</div>
+                                <div class="text-sm text-gray-600">15 Nov 2024</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-medium text-green-600">₹16,847</div>
+                                <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Paid</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <div class="font-medium">EMI #22</div>
+                                <div class="text-sm text-gray-600">15 Oct 2024</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-medium text-green-600">₹16,847</div>
+                                <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Paid</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <div class="font-medium">EMI #21</div>
+                                <div class="text-sm text-gray-600">15 Sep 2024</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-medium text-green-600">₹16,847</div>
+                                <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Paid</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button onclick="editLoan('LOAN001')" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        Edit Loan
+                    </button>
+                    <button onclick="generateStatement('LOAN001')" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                        Generate Statement
+                    </button>
+                    <button onclick="hideLoanDetails()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden"></div>
+
+    <script>
+        // Sidebar toggle functionality
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        document.getElementById('sidebarOverlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Profile dropdown
+        document.getElementById('profileDropdown').addEventListener('click', function() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('#profileDropdown')) {
+                document.getElementById('profileMenu').classList.add('hidden');
+            }
+        });
+
+        // View toggle functionality
+        function toggleView(viewType) {
+            const gridView = document.getElementById('gridView');
+            const listView = document.getElementById('listView');
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+
+            if (viewType === 'grid') {
+                gridView.classList.remove('hidden');
+                listView.classList.add('hidden');
+                gridBtn.classList.add('bg-blue-600', 'text-white');
+                gridBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                listBtn.classList.add('bg-gray-200', 'text-gray-700');
+                listBtn.classList.remove('bg-blue-600', 'text-white');
+            } else {
+                gridView.classList.add('hidden');
+                listView.classList.remove('hidden');
+                listBtn.classList.add('bg-blue-600', 'text-white');
+                listBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                gridBtn.classList.add('bg-gray-200', 'text-gray-700');
+                gridBtn.classList.remove('bg-blue-600', 'text-white');
+            }
+        }
+
+        // Modal Functions
+        function showAddLoan() {
+            document.getElementById('addLoanModal').classList.remove('hidden');
+        }
+
+        function hideAddLoan() {
+            document.getElementById('addLoanModal').classList.add('hidden');
+        }
+
+        function showLoanCalculator() {
+            document.getElementById('loanCalculatorModal').classList.remove('hidden');
+        }
+
+        function hideLoanCalculator() {
+            document.getElementById('loanCalculatorModal').classList.add('hidden');
+        }
+
+        function showLoanDetails() {
+            document.getElementById('loanDetailsModal').classList.remove('hidden');
+        }
+
+        function hideLoanDetails() {
+            document.getElementById('loanDetailsModal').classList.add('hidden');
+        }
+
+        function handleAddLoan(event) {
+            event.preventDefault();
+            hideAddLoan();
+            showNotification('Loan application created successfully!', 'success');
+        }
+
+        // Loan Functions
+        function viewLoan(loanId) {
+            showLoanDetails();
+        }
+
+        function editLoan(loanId) {
+            showNotification(`Editing loan ${loanId}`, 'info');
+        }
+
+        function deleteLoan(loanId) {
+            if (confirm('Are you sure you want to delete this loan?')) {
+                showNotification(`Loan ${loanId} deleted successfully!`, 'success');
+            }
+        }
+
+        function approveLoan(loanId) {
+            if (confirm('Are you sure you want to approve this loan?')) {
+                showNotification(`Loan ${loanId} approved successfully!`, 'success');
+            }
+        }
+
+        function disburseLoan(loanId) {
+            if (confirm('Are you sure you want to disburse this loan?')) {
+                showNotification(`Loan ${loanId} disbursed successfully!`, 'success');
+            }
+        }
+
+        function sendReminder(loanId) {
+            showNotification(`Payment reminder sent for loan ${loanId}`, 'info');
+        }
+
+        function generateCertificate(loanId) {
+            showNotification(`Loan completion certificate generated for ${loanId}`, 'success');
+        }
+
+        function generateStatement(loanId) {
+            showNotification(`Loan statement generated for ${loanId}`, 'success');
+        }
+
+        function exportLoans() {
+            showNotification('Exporting loan data...', 'info');
+        }
+
+        // Calculator Functions
+        function calculateEMI() {
+            const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('calcRate').value) || 0;
+            const term = parseFloat(document.getElementById('calcTerm').value) || 0;
+            const fee = parseFloat(document.getElementById('calcFee').value) || 0;
+
+            if (amount > 0 && rate > 0 && term > 0) {
+                const monthlyRate = rate / 100 / 12;
+                const emi = (amount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
+                const totalAmount = emi * term;
+                const totalInterest = totalAmount - amount;
+
+                document.getElementById('emiResult').textContent = `₹${Math.round(emi).toLocaleString()}`;
+                document.getElementById('interestResult').textContent = `₹${Math.round(totalInterest).toLocaleString()}`;
+                document.getElementById('totalResult').textContent = `₹${Math.round(totalAmount).toLocaleString()}`;
+                document.getElementById('feeResult').textContent = `₹${fee.toLocaleString()}`;
+            } else {
+                document.getElementById('emiResult').textContent = '₹0';
+                document.getElementById('interestResult').textContent = '₹0';
+                document.getElementById('totalResult').textContent = '₹0';
+                document.getElementById('feeResult').textContent = '₹0';
+            }
+        }
+
+        function resetCalculator() {
+            document.getElementById('calcAmount').value = '';
+            document.getElementById('calcRate').value = '';
+            document.getElementById('calcTerm').value = '';
+            document.getElementById('calcFee').value = '';
+            calculateEMI();
+        }
+
+        // Search and Filter Functions
+        document.getElementById('searchLoans').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            console.log('Searching for:', searchTerm);
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', function() {
+            const status = this.value;
+            console.log('Filtering by status:', status);
+        });
+
+        document.getElementById('typeFilter').addEventListener('change', function() {
+            const type = this.value;
+            console.log('Filtering by type:', type);
+        });
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full`;
+            
+            const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+            notification.className += ` ${bgColor} text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9879eddb54bc4221',t:'MTc1OTMwMDQxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

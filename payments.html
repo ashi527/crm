@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - LoanPro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .payment-card { transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; }
+        .payment-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .status-indicator { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .amount-highlight { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-600 hover:text-gray-900 mr-4">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-coins text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-800">LoanPro</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="relative text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">5</span>
+                    </button>
+                    
+                    <div class="relative">
+                        <button id="profileDropdown" class="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234F46E5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E" alt="Profile" class="w-8 h-8 rounded-full">
+                            <span class="hidden md:block">Admin User</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </button>
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Change Password</a>
+                            <hr class="my-1">
+                            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed left-0 top-16 h-full w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 sidebar-transition z-40">
+        <div class="p-4">
+            <ul class="space-y-2">
+                <li>
+                    <a href="dashboard.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="loans.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-hand-holding-usd w-5"></i>
+                        <span>Loans</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="flex items-center space-x-3 text-blue-600 bg-blue-50 p-3 rounded-lg transition-colors">
+                        <i class="fas fa-credit-card w-5"></i>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="employees.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-user-tie w-5"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 pt-16">
+        <div class="p-6">
+            <!-- Header Section -->
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Payment Management</h1>
+                    <p class="text-gray-600">Track and manage loan payments, EMIs, and transactions</p>
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="showBulkPayment()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-layer-group mr-2"></i>Bulk Payment
+                    </button>
+                    <button onclick="showRecordPayment()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Record Payment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-money-bill-wave text-green-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Today's Collections</p>
+                            <p class="text-2xl font-bold text-gray-900">₹2.8 L</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calendar-check text-blue-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Due Today</p>
+                            <p class="text-2xl font-bold text-gray-900">₹4.2 L</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-yellow-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Pending</p>
+                            <p class="text-2xl font-bold text-gray-900">₹1.5 L</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-red-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Overdue</p>
+                            <p class="text-2xl font-bold text-gray-900">₹85 K</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button onclick="showDueToday()" class="flex items-center justify-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                        <i class="fas fa-calendar-day text-blue-600 mr-2"></i>
+                        <span class="text-blue-600 font-medium">Due Today</span>
+                    </button>
+                    <button onclick="showOverdue()" class="flex items-center justify-center p-4 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+                        <i class="fas fa-exclamation-circle text-red-600 mr-2"></i>
+                        <span class="text-red-600 font-medium">Overdue</span>
+                    </button>
+                    <button onclick="showPendingApproval()" class="flex items-center justify-center p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors">
+                        <i class="fas fa-hourglass-half text-yellow-600 mr-2"></i>
+                        <span class="text-yellow-600 font-medium">Pending Approval</span>
+                    </button>
+                    <button onclick="generateReceipts()" class="flex items-center justify-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                        <i class="fas fa-receipt text-green-600 mr-2"></i>
+                        <span class="text-green-600 font-medium">Generate Receipts</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                    <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4">
+                        <div class="relative">
+                            <input type="text" id="searchPayments" placeholder="Search payments..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full md:w-64 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                        <select id="methodFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">All Methods</option>
+                            <option value="cash">Cash</option>
+                            <option value="bank_transfer">Bank Transfer</option>
+                            <option value="cheque">Cheque</option>
+                            <option value="online">Online</option>
+                        </select>
+                        <input type="date" id="dateFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="exportPayments()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                        <button onclick="printPayments()" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-print mr-2"></i>Print
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Payment Card 1 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 payment-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">EMI Payment</h3>
+                                <p class="text-sm text-gray-500">LOAN001 - Amit Kumar</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Completed</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Amount</p>
+                            <p class="text-xl font-bold text-green-600">₹16,847</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Payment Date</p>
+                            <p class="font-medium">15 Nov 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Method</p>
+                            <p class="font-medium">Bank Transfer</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Reference</p>
+                            <p class="font-medium text-blue-600">TXN123456</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewPayment('PAY001')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="printReceipt('PAY001')" class="px-3 py-2 bg-gray-200 text-gray-700 text-sm rounded-lg hover:bg-gray-300 transition-colors">
+                            <i class="fas fa-print"></i>
+                        </button>
+                        <button onclick="sendReceipt('PAY001')" class="px-3 py-2 bg-green-200 text-green-700 text-sm rounded-lg hover:bg-green-300 transition-colors">
+                            <i class="fas fa-envelope"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Card 2 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 payment-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-clock text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">EMI Payment</h3>
+                                <p class="text-sm text-gray-500">LOAN002 - Sunita Mehta</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">Pending</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Amount</p>
+                            <p class="text-xl font-bold text-yellow-600">₹23,847</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Due Date</p>
+                            <p class="font-medium text-red-600">15 Dec 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Method</p>
+                            <p class="font-medium">Cheque</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Cheque No.</p>
+                            <p class="font-medium text-blue-600">CHQ789012</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="approvePayment('PAY002')" class="flex-1 px-3 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors">
+                            Approve
+                        </button>
+                        <button onclick="rejectPayment('PAY002')" class="px-3 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors">
+                            Reject
+                        </button>
+                        <button onclick="viewPayment('PAY002')" class="px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Card 3 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 payment-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-exclamation-triangle text-red-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">EMI Payment</h3>
+                                <p class="text-sm text-gray-500">LOAN004 - Priya Kapoor</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">Overdue</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Amount</p>
+                            <p class="text-xl font-bold text-red-600">₹41,247</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Due Date</p>
+                            <p class="font-medium text-red-600">15 Oct 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Days Overdue</p>
+                            <p class="font-medium text-red-600">31 days</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Late Fee</p>
+                            <p class="font-medium text-red-600">₹2,500</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="recordPayment('PAY003')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            Record Payment
+                        </button>
+                        <button onclick="sendReminder('PAY003')" class="px-3 py-2 bg-orange-600 text-white text-sm rounded-lg hover:bg-orange-700 transition-colors">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button onclick="callCustomer('PAY003')" class="px-3 py-2 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Card 4 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 payment-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-credit-card text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Online Payment</h3>
+                                <p class="text-sm text-gray-500">LOAN003 - Raj Patel</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Completed</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Amount</p>
+                            <p class="text-xl font-bold text-green-600">₹18,247</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Payment Date</p>
+                            <p class="font-medium">14 Nov 2024</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Method</p>
+                            <p class="font-medium">Online Payment</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Gateway</p>
+                            <p class="font-medium text-blue-600">Razorpay</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewPayment('PAY004')" class="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                            View Details
+                        </button>
+                        <button onclick="refundPayment('PAY004')" class="px-3 py-2 bg-red-200 text-red-700 text-sm rounded-lg hover:bg-red-300 transition-colors">
+                            Refund
+                        </button>
+                        <button onclick="printReceipt('PAY004')" class="px-3 py-2 bg-gray-200 text-gray-700 text-sm rounded-lg hover:bg-gray-300 transition-colors">
+                            <i class="fas fa-print"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment History Table -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-6">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Recent Payment History</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Payment ID</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Customer</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Loan ID</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Amount</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Method</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Date</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Status</th>
+                                <th class="text-left py-3 px-6 font-medium text-gray-600">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-4 px-6 font-medium">PAY001</td>
+                                <td class="py-4 px-6">Amit Kumar</td>
+                                <td class="py-4 px-6">LOAN001</td>
+                                <td class="py-4 px-6 font-medium text-green-600">₹16,847</td>
+                                <td class="py-4 px-6">Bank Transfer</td>
+                                <td class="py-4 px-6">15 Nov 2024</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Completed</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex space-x-2">
+                                        <button onclick="viewPayment('PAY001')" class="text-blue-600 hover:text-blue-700" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button onclick="printReceipt('PAY001')" class="text-green-600 hover:text-green-700" title="Print Receipt">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                        <button onclick="sendReceipt('PAY001')" class="text-purple-600 hover:text-purple-700" title="Send Receipt">
+                                            <i class="fas fa-envelope"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-4 px-6 font-medium">PAY002</td>
+                                <td class="py-4 px-6">Sunita Mehta</td>
+                                <td class="py-4 px-6">LOAN002</td>
+                                <td class="py-4 px-6 font-medium text-yellow-600">₹23,847</td>
+                                <td class="py-4 px-6">Cheque</td>
+                                <td class="py-4 px-6">14 Nov 2024</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">Pending</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex space-x-2">
+                                        <button onclick="approvePayment('PAY002')" class="text-green-600 hover:text-green-700" title="Approve">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button onclick="rejectPayment('PAY002')" class="text-red-600 hover:text-red-700" title="Reject">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                        <button onclick="viewPayment('PAY002')" class="text-blue-600 hover:text-blue-700" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-4 px-6 font-medium">PAY003</td>
+                                <td class="py-4 px-6">Raj Patel</td>
+                                <td class="py-4 px-6">LOAN003</td>
+                                <td class="py-4 px-6 font-medium text-green-600">₹18,247</td>
+                                <td class="py-4 px-6">Online</td>
+                                <td class="py-4 px-6">13 Nov 2024</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Completed</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex space-x-2">
+                                        <button onclick="viewPayment('PAY003')" class="text-blue-600 hover:text-blue-700" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button onclick="printReceipt('PAY003')" class="text-green-600 hover:text-green-700" title="Print Receipt">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                        <button onclick="refundPayment('PAY003')" class="text-red-600 hover:text-red-700" title="Refund">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    Showing 1 to 10 of 245 payments
+                </div>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="px-3 py-2 bg-blue-600 text-white rounded-lg">1</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">2</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">3</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Payment Modal -->
+    <div id="recordPaymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">Record Payment</h3>
+                    <button onclick="hideRecordPayment()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <form class="p-6" onsubmit="handleRecordPayment(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Loan ID *</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            <option value="">Select Loan</option>
+                            <option value="LOAN001">LOAN001 - Amit Kumar</option>
+                            <option value="LOAN002">LOAN002 - Sunita Mehta</option>
+                            <option value="LOAN003">LOAN003 - Raj Patel</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Payment Amount *</label>
+                        <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="16847" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Payment Method *</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            <option value="">Select Method</option>
+                            <option value="cash">Cash</option>
+                            <option value="bank_transfer">Bank Transfer</option>
+                            <option value="cheque">Cheque</option>
+                            <option value="online">Online Payment</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Payment Date *</label>
+                        <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Reference Number</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="TXN123456">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Late Fee (if any)</label>
+                        <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="0">
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Payment Notes</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Additional notes about the payment"></textarea>
+                </div>
+                
+                <div class="flex justify-end space-x-4 mt-8">
+                    <button type="button" onclick="hideRecordPayment()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        Record Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bulk Payment Modal -->
+    <div id="bulkPaymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">Bulk Payment Processing</h3>
+                    <button onclick="hideBulkPayment()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Upload Payment File</h4>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 mb-2">Drag and drop your CSV file here, or click to browse</p>
+                        <input type="file" accept=".csv,.xlsx" class="hidden" id="bulkPaymentFile">
+                        <button onclick="document.getElementById('bulkPaymentFile').click()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Or Select Multiple Payments</h4>
+                    <div class="max-h-64 overflow-y-auto border border-gray-300 rounded-lg">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50 sticky top-0">
+                                <tr>
+                                    <th class="text-left py-3 px-4">
+                                        <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                    </th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">Loan ID</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">Customer</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">Due Amount</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">Due Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4">
+                                        <input type="checkbox" class="payment-checkbox" value="LOAN001">
+                                    </td>
+                                    <td class="py-3 px-4">LOAN001</td>
+                                    <td class="py-3 px-4">Amit Kumar</td>
+                                    <td class="py-3 px-4 font-medium text-blue-600">₹16,847</td>
+                                    <td class="py-3 px-4">15 Dec 2024</td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4">
+                                        <input type="checkbox" class="payment-checkbox" value="LOAN002">
+                                    </td>
+                                    <td class="py-3 px-4">LOAN002</td>
+                                    <td class="py-3 px-4">Sunita Mehta</td>
+                                    <td class="py-3 px-4 font-medium text-blue-600">₹23,847</td>
+                                    <td class="py-3 px-4">15 Dec 2024</td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4">
+                                        <input type="checkbox" class="payment-checkbox" value="LOAN003">
+                                    </td>
+                                    <td class="py-3 px-4">LOAN003</td>
+                                    <td class="py-3 px-4">Raj Patel</td>
+                                    <td class="py-3 px-4 font-medium text-blue-600">₹18,247</td>
+                                    <td class="py-3 px-4">15 Dec 2024</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Payment Method</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="bank_transfer">Bank Transfer</option>
+                            <option value="cheque">Cheque</option>
+                            <option value="cash">Cash</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Payment Date</label>
+                        <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button onclick="hideBulkPayment()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="processBulkPayment()" class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                        Process Bulk Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Details Modal -->
+    <div id="paymentDetailsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-gray-800">Payment Details</h3>
+                    <button onclick="hidePaymentDetails()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Payment #PAY001</h2>
+                        <p class="text-gray-600">EMI Payment for LOAN001</p>
+                    </div>
+                    <span class="px-3 py-1 text-sm font-medium bg-green-100 text-green-800 rounded-full">Completed</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-4">Payment Information</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Amount:</span>
+                                <span class="font-medium text-green-600">₹16,847</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Method:</span>
+                                <span class="font-medium">Bank Transfer</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Reference:</span>
+                                <span class="font-medium">TXN123456</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Payment Date:</span>
+                                <span class="font-medium">15 Nov 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-green-800 mb-4">Customer Details</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Name:</span>
+                                <span class="font-medium">Amit Kumar</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Customer ID:</span>
+                                <span class="font-medium">CUST001</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Loan ID:</span>
+                                <span class="font-medium">LOAN001</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Loan Type:</span>
+                                <span class="font-medium">Personal Loan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Payment Breakdown</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Principal Amount:</span>
+                                <span class="font-medium">₹12,500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Interest Amount:</span>
+                                <span class="font-medium">₹4,347</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Late Fee:</span>
+                                <span class="font-medium">₹0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Processing Fee:</span>
+                                <span class="font-medium">₹0</span>
+                            </div>
+                        </div>
+                        <hr class="my-4">
+                        <div class="flex justify-between text-lg font-semibold">
+                            <span>Total Amount:</span>
+                            <span class="text-green-600">₹16,847</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button onclick="printReceipt('PAY001')" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                        Print Receipt
+                    </button>
+                    <button onclick="sendReceipt('PAY001')" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        Send Receipt
+                    </button>
+                    <button onclick="hidePaymentDetails()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden"></div>
+
+    <script>
+        // Sidebar toggle functionality
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        document.getElementById('sidebarOverlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Profile dropdown
+        document.getElementById('profileDropdown').addEventListener('click', function() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('#profileDropdown')) {
+                document.getElementById('profileMenu').classList.add('hidden');
+            }
+        });
+
+        // Modal Functions
+        function showRecordPayment() {
+            document.getElementById('recordPaymentModal').classList.remove('hidden');
+        }
+
+        function hideRecordPayment() {
+            document.getElementById('recordPaymentModal').classList.add('hidden');
+        }
+
+        function showBulkPayment() {
+            document.getElementById('bulkPaymentModal').classList.remove('hidden');
+        }
+
+        function hideBulkPayment() {
+            document.getElementById('bulkPaymentModal').classList.add('hidden');
+        }
+
+        function showPaymentDetails() {
+            document.getElementById('paymentDetailsModal').classList.remove('hidden');
+        }
+
+        function hidePaymentDetails() {
+            document.getElementById('paymentDetailsModal').classList.add('hidden');
+        }
+
+        function handleRecordPayment(event) {
+            event.preventDefault();
+            hideRecordPayment();
+            showNotification('Payment recorded successfully!', 'success');
+        }
+
+        // Payment Functions
+        function viewPayment(paymentId) {
+            showPaymentDetails();
+        }
+
+        function approvePayment(paymentId) {
+            if (confirm('Are you sure you want to approve this payment?')) {
+                showNotification(`Payment ${paymentId} approved successfully!`, 'success');
+            }
+        }
+
+        function rejectPayment(paymentId) {
+            if (confirm('Are you sure you want to reject this payment?')) {
+                showNotification(`Payment ${paymentId} rejected!`, 'error');
+            }
+        }
+
+        function recordPayment(paymentId) {
+            showRecordPayment();
+        }
+
+        function printReceipt(paymentId) {
+            showNotification(`Printing receipt for payment ${paymentId}`, 'info');
+        }
+
+        function sendReceipt(paymentId) {
+            showNotification(`Receipt sent for payment ${paymentId}`, 'success');
+        }
+
+        function refundPayment(paymentId) {
+            if (confirm('Are you sure you want to process a refund for this payment?')) {
+                showNotification(`Refund initiated for payment ${paymentId}`, 'info');
+            }
+        }
+
+        function sendReminder(paymentId) {
+            showNotification(`Payment reminder sent for ${paymentId}`, 'info');
+        }
+
+        function callCustomer(paymentId) {
+            showNotification(`Initiating call for ${paymentId}`, 'info');
+        }
+
+        // Quick Action Functions
+        function showDueToday() {
+            showNotification('Filtering payments due today', 'info');
+        }
+
+        function showOverdue() {
+            showNotification('Filtering overdue payments', 'info');
+        }
+
+        function showPendingApproval() {
+            showNotification('Filtering payments pending approval', 'info');
+        }
+
+        function generateReceipts() {
+            showNotification('Generating bulk receipts...', 'info');
+        }
+
+        function exportPayments() {
+            showNotification('Exporting payment data...', 'info');
+        }
+
+        function printPayments() {
+            showNotification('Preparing payment report for printing...', 'info');
+        }
+
+        // Bulk Payment Functions
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll');
+            const checkboxes = document.querySelectorAll('.payment-checkbox');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+        }
+
+        function processBulkPayment() {
+            const selectedPayments = document.querySelectorAll('.payment-checkbox:checked');
+            if (selectedPayments.length === 0) {
+                showNotification('Please select at least one payment to process', 'error');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to process ${selectedPayments.length} payments?`)) {
+                hideBulkPayment();
+                showNotification(`Processing ${selectedPayments.length} payments...`, 'success');
+            }
+        }
+
+        // Search and Filter Functions
+        document.getElementById('searchPayments').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            console.log('Searching for:', searchTerm);
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', function() {
+            const status = this.value;
+            console.log('Filtering by status:', status);
+        });
+
+        document.getElementById('methodFilter').addEventListener('change', function() {
+            const method = this.value;
+            console.log('Filtering by method:', method);
+        });
+
+        document.getElementById('dateFilter').addEventListener('change', function() {
+            const date = this.value;
+            console.log('Filtering by date:', date);
+        });
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full`;
+            
+            const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+            notification.className += ` ${bgColor} text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Auto-refresh payment status (simulated)
+        setInterval(() => {
+            const statusIndicators = document.querySelectorAll('.status-indicator');
+            statusIndicators.forEach(indicator => {
+                // Simulate real-time status updates
+                if (Math.random() > 0.95) {
+                    console.log('Payment status updated');
+                }
+            });
+        }, 5000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9879f9c976940b2c',t:'MTc1OTMwMDkwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

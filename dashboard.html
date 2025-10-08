@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LoanPro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .metric-card { transition: transform 0.2s ease-in-out; }
+        .metric-card:hover { transform: translateY(-2px); }
+        .chart-container { position: relative; height: 300px; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-600 hover:text-gray-900 mr-4">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-coins text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-800">LoanPro</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="relative text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </button>
+                    
+                    <div class="relative">
+                        <button id="profileDropdown" class="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234F46E5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E" alt="Profile" class="w-8 h-8 rounded-full">
+                            <span class="hidden md:block">Admin User</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </button>
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Change Password</a>
+                            <hr class="my-1">
+                            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed left-0 top-16 h-full w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 sidebar-transition z-40">
+        <div class="p-4">
+            <ul class="space-y-2">
+                <li>
+                    <a href="dashboard.html" class="flex items-center space-x-3 text-blue-600 bg-blue-50 p-3 rounded-lg transition-colors">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="loans.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-hand-holding-usd w-5"></i>
+                        <span>Loans</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-credit-card w-5"></i>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="employees.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-user-tie w-5"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="flex items-center space-x-3 text-gray-700 p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 pt-16">
+        <div class="p-6">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-800">Welcome back, Admin!</h1>
+                        <p class="text-gray-600 mt-1">Here's what's happening with your loan portfolio today.</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm text-gray-500">Today's Date</div>
+                        <div id="currentDate" class="text-lg font-semibold text-gray-800"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-sm p-6 metric-card">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-hand-holding-usd text-blue-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Total Loans</p>
+                            <p class="text-2xl font-bold text-gray-900">₹2.45 Cr</p>
+                            <p class="text-xs text-green-600 flex items-center mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>12% from last month
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 metric-card">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Active Loans</p>
+                            <p class="text-2xl font-bold text-gray-900">156</p>
+                            <p class="text-xs text-green-600 flex items-center mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>8% from last month
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 metric-card">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-yellow-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Overdue</p>
+                            <p class="text-2xl font-bold text-gray-900">23</p>
+                            <p class="text-xs text-red-600 flex items-center mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>3% from last month
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 metric-card">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-purple-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Total Customers</p>
+                            <p class="text-2xl font-bold text-gray-900">1,247</p>
+                            <p class="text-xs text-green-600 flex items-center mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>15% from last month
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Loan Distribution Chart -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Loan Distribution</h3>
+                        <select id="loanPeriod" class="text-sm border border-gray-300 rounded-lg px-3 py-1">
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="loanChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Payment Trends Chart -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Payment Trends</h3>
+                        <select id="paymentPeriod" class="text-sm border border-gray-300 rounded-lg px-3 py-1">
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                            <option value="quarter">Last 90 Days</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities and Quick Actions -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Recent Loan Applications -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Recent Loan Applications</h3>
+                        <a href="loans.html" class="text-blue-600 hover:text-blue-700 text-sm font-medium">View All</a>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234F46E5'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EAK%3C/text%3E%3C/svg%3E" alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                                <div>
+                                    <div class="font-medium text-gray-900">Amit Kumar</div>
+                                    <div class="text-sm text-gray-500">Personal Loan - ₹5,00,000</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">Pending</span>
+                                <div class="text-xs text-gray-500 mt-1">2 hours ago</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2310B981'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3ESM%3C/text%3E%3C/svg%3E" alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                                <div>
+                                    <div class="font-medium text-gray-900">Sunita Mehta</div>
+                                    <div class="text-sm text-gray-500">Business Loan - ₹12,00,000</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Approved</span>
+                                <div class="text-xs text-gray-500 mt-1">5 hours ago</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23F59E0B'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3ERJ%3C/text%3E%3C/svg%3E" alt="Customer" class="w-10 h-10 rounded-full mr-3">
+                                <div>
+                                    <div class="font-medium text-gray-900">Raj Patel</div>
+                                    <div class="text-sm text-gray-500">Home Loan - ₹25,00,000</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">Under Review</span>
+                                <div class="text-xs text-gray-500 mt-1">1 day ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button onclick="quickAction('newLoan')" class="w-full flex items-center justify-between p-3 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
+                            <div class="flex items-center">
+                                <i class="fas fa-plus-circle text-blue-600 mr-3"></i>
+                                <span class="text-gray-800">New Loan Application</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+
+                        <button onclick="quickAction('addCustomer')" class="w-full flex items-center justify-between p-3 bg-green-50 hover:bg-green-100 rounded-lg transition-colors">
+                            <div class="flex items-center">
+                                <i class="fas fa-user-plus text-green-600 mr-3"></i>
+                                <span class="text-gray-800">Add New Customer</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+
+                        <button onclick="quickAction('recordPayment')" class="w-full flex items-center justify-between p-3 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors">
+                            <div class="flex items-center">
+                                <i class="fas fa-credit-card text-purple-600 mr-3"></i>
+                                <span class="text-gray-800">Record Payment</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+
+                        <button onclick="quickAction('generateReport')" class="w-full flex items-center justify-between p-3 bg-orange-50 hover:bg-orange-100 rounded-lg transition-colors">
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line text-orange-600 mr-3"></i>
+                                <span class="text-gray-800">Generate Report</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+
+                        <button onclick="quickAction('viewOverdue')" class="w-full flex items-center justify-between p-3 bg-red-50 hover:bg-red-100 rounded-lg transition-colors">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-red-600 mr-3"></i>
+                                <span class="text-gray-800">View Overdue Loans</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts and Notifications -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">System Alerts & Notifications</h3>
+                <div class="space-y-3">
+                    <div class="flex items-start p-4 bg-red-50 border-l-4 border-red-400 rounded-lg">
+                        <i class="fas fa-exclamation-circle text-red-500 mt-1 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-red-800">Payment Overdue Alert</div>
+                            <div class="text-sm text-red-700">23 loans have payments overdue by more than 7 days. Immediate action required.</div>
+                            <button class="text-red-600 hover:text-red-700 text-sm font-medium mt-1">View Details →</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-lg">
+                        <i class="fas fa-clock text-yellow-500 mt-1 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-yellow-800">Pending Approvals</div>
+                            <div class="text-sm text-yellow-700">12 loan applications are pending approval for more than 48 hours.</div>
+                            <button class="text-yellow-600 hover:text-yellow-700 text-sm font-medium mt-1">Review Applications →</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start p-4 bg-blue-50 border-l-4 border-blue-400 rounded-lg">
+                        <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-blue-800">System Update</div>
+                            <div class="text-sm text-blue-700">Scheduled maintenance on Dec 20, 2024 from 2:00 AM to 4:00 AM IST.</div>
+                            <button class="text-blue-600 hover:text-blue-700 text-sm font-medium mt-1">Learn More →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden"></div>
+
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-IN', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Sidebar toggle functionality
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        document.getElementById('sidebarOverlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Profile dropdown
+        document.getElementById('profileDropdown').addEventListener('click', function() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('#profileDropdown')) {
+                document.getElementById('profileMenu').classList.add('hidden');
+            }
+        });
+
+        // Initialize Charts
+        let loanChart, paymentChart;
+
+        // Loan Distribution Chart
+        const loanCtx = document.getElementById('loanChart').getContext('2d');
+        loanChart = new Chart(loanCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Personal Loans', 'Business Loans', 'Home Loans', 'Vehicle Loans'],
+                datasets: [{
+                    data: [45, 25, 20, 10],
+                    backgroundColor: [
+                        '#3B82F6',
+                        '#10B981',
+                        '#F59E0B',
+                        '#8B5CF6'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    }
+                }
+            }
+        });
+
+        // Payment Trends Chart
+        const paymentCtx = document.getElementById('paymentChart').getContext('2d');
+        paymentChart = new Chart(paymentCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Payments Received',
+                    data: [12, 19, 15, 25, 22, 18, 20],
+                    borderColor: '#3B82F6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Expected Payments',
+                    data: [15, 22, 18, 28, 25, 20, 23],
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Chart period change handlers
+        document.getElementById('loanPeriod').addEventListener('change', function() {
+            updateLoanChart(this.value);
+        });
+
+        document.getElementById('paymentPeriod').addEventListener('change', function() {
+            updatePaymentChart(this.value);
+        });
+
+        function updateLoanChart(period) {
+            // Simulate data update based on period
+            let newData;
+            switch(period) {
+                case 'month':
+                    newData = [45, 25, 20, 10];
+                    break;
+                case 'quarter':
+                    newData = [40, 30, 20, 10];
+                    break;
+                case 'year':
+                    newData = [50, 20, 25, 5];
+                    break;
+            }
+            loanChart.data.datasets[0].data = newData;
+            loanChart.update();
+        }
+
+        function updatePaymentChart(period) {
+            // Simulate data update based on period
+            let newLabels, newData1, newData2;
+            switch(period) {
+                case 'week':
+                    newLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                    newData1 = [12, 19, 15, 25, 22, 18, 20];
+                    newData2 = [15, 22, 18, 28, 25, 20, 23];
+                    break;
+                case 'month':
+                    newLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+                    newData1 = [85, 92, 78, 88];
+                    newData2 = [90, 95, 85, 92];
+                    break;
+                case 'quarter':
+                    newLabels = ['Month 1', 'Month 2', 'Month 3'];
+                    newData1 = [340, 380, 360];
+                    newData2 = [360, 390, 375];
+                    break;
+            }
+            paymentChart.data.labels = newLabels;
+            paymentChart.data.datasets[0].data = newData1;
+            paymentChart.data.datasets[1].data = newData2;
+            paymentChart.update();
+        }
+
+        // Quick Actions
+        function quickAction(action) {
+            switch(action) {
+                case 'newLoan':
+                    showNotification('Redirecting to new loan application form...', 'info');
+                    setTimeout(() => window.location.href = 'loans.html', 1000);
+                    break;
+                case 'addCustomer':
+                    showNotification('Redirecting to add customer form...', 'info');
+                    setTimeout(() => window.location.href = 'customers.html', 1000);
+                    break;
+                case 'recordPayment':
+                    showNotification('Redirecting to payment recording...', 'info');
+                    setTimeout(() => window.location.href = 'payments.html', 1000);
+                    break;
+                case 'generateReport':
+                    showNotification('Redirecting to reports section...', 'info');
+                    setTimeout(() => window.location.href = 'reports.html', 1000);
+                    break;
+                case 'viewOverdue':
+                    showNotification('Loading overdue loans...', 'info');
+                    setTimeout(() => window.location.href = 'loans.html#overdue', 1000);
+                    break;
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full`;
+            
+            const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+            notification.className += ` ${bgColor} text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Auto-refresh data every 30 seconds (simulation)
+        setInterval(() => {
+            // Simulate real-time updates
+            const metrics = document.querySelectorAll('.metric-card .text-2xl');
+            metrics.forEach(metric => {
+                const currentValue = metric.textContent;
+                // Add subtle animation to show data refresh
+                metric.style.opacity = '0.7';
+                setTimeout(() => {
+                    metric.style.opacity = '1';
+                }, 200);
+            });
+        }, 30000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9879b3b482838a08',t:'MTc1OTI5ODAzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
